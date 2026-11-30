@@ -1,0 +1,6 @@
+Source: https://github.com/nutlope/hallmark
+Path: skills/hallmark
+Commit: 04977e15f3dfd6ee4b74c887dac3eb52665d6c92
+Copied: 2026-11-30, unmodified, after a security screen.
+Copied the skill folder only (no site/, eval/, docs/, .github/ or root package.json).
+install.mjs and install-hook.mjs are not part of this copy; no API key is needed.

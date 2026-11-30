@@ -1,0 +1,12 @@
+# generated images and model weights are built or downloaded, not committed
+output/
+outputs/
+renders/
+*.safetensors
+*.ckpt
+*.gguf
+models/
+.venv/
+__pycache__/
+.DS_Store
+.claude/settings.local.json
