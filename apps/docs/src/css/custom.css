@@ -1,0 +1,92 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: the mobile drawer must beat Infima's transform */
+/* Site theme: the shared design tokens + this project's accent (cyan). */
+@import "./_jt-tokens.css";
+@import "./theme.css";
+
+:root {
+	--ifm-color-primary: #0e7490;
+	--jt-accent: #0e7490;
+}
+
+[data-theme="dark"] {
+	--ifm-color-primary: #22d3ee;
+	--jt-accent: #22d3ee;
+}
+
+::selection {
+	background: rgba(34, 211, 238, 0.24);
+}
+
+/* Mobile drawer: one flat menu (see src/theme/Navbar/MobileSidebar). */
+.navbar-sidebar__items,
+.navbar-sidebar__items.navbar-sidebar__items--show-secondary {
+	transform: translate3d(0, 0, 0) !important;
+}
+.navbar-sidebar__items > .navbar-sidebar__item:nth-child(2),
+.navbar-sidebar__back {
+	display: none !important;
+}
+.jt-mobile-menu {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 4px 0;
+	margin: 0;
+	list-style: none;
+}
+.jt-mobile-menu__link {
+	display: block;
+	padding: 12px 14px;
+	border-radius: 8px;
+	color: var(--jt-heading);
+	font-weight: 600;
+	font-size: 15px;
+	text-decoration: none;
+}
+.jt-mobile-menu__link:hover,
+.jt-mobile-menu__link:focus-visible {
+	background: var(--jt-surface2);
+	color: var(--jt-heading);
+	text-decoration: none;
+}
+.jt-mobile-menu__link--active {
+	background: var(--jt-accent-soft);
+	color: var(--jt-accent);
+}
+[data-theme="light"] .jt-mobile-menu__link--active {
+	color: #155e75;
+}
+.jt-mobile-menu__external::after {
+	content: " ↗";
+	color: var(--jt-faint);
+	font-weight: 400;
+}
+
+/* Light mode active sidebar link: cyan-800 for WCAG AA contrast on the light accent-soft background */
+[data-theme="light"] .menu__link--active:not(.menu__link--sublist) {
+	color: #155e75;
+}
+
+/* "Planned" rows in the skills sidebar. Not links. */
+.jt-planned-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: var(--ifm-menu-link-padding-vertical) var(--ifm-menu-link-padding-horizontal);
+	color: var(--jt-muted);
+	font-size: 0.95em;
+}
+.jt-planned-badge {
+	padding: 1px 8px;
+	border: 1px solid var(--jt-border);
+	border-radius: 999px;
+	color: var(--jt-muted);
+	font-size: 11px;
+}
+
+/* Light-mode Prism: vsLight's green for variables and flags is 4.2:1 on the code background; darken to pass AA. */
+[data-theme="light"] .token.variable,
+[data-theme="light"] .token.parameter {
+	color: #046c47 !important;
+}

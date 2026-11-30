@@ -1,0 +1,45 @@
+---
+title: hallmark
+sidebar_position: 1
+---
+
+import { Genres, THEMES, ThemeGallery } from '@site/src/components/hallmark'
+
+# hallmark
+
+**Available** · Vendored from [nutlope/hallmark](https://github.com/nutlope/hallmark) · 2.0.0 · MIT
+
+Makes the UIs a coding assistant generates look made, not generated: a hard floor against the defaults every model was trained into, a dealt direction so consecutive builds do not converge, one idea per screen.
+
+```bash
+npx skills add rtorcato/design-ai --skill hallmark
+```
+
+## How it works
+
+Every run follows the same steps.
+
+1. **Ask once.** One message on material, audience, use and tone. Or say "go ahead" and it infers them and tells you what it picked.
+2. **Direction.** It deals a theme that fits the prompt, or designs freely when you ask for custom.
+3. **Build.** It writes the nav and the hero first, then the rest of the page.
+4. **Sweep.** It runs its linter and a finish review before handing back.
+
+## Genres
+
+It chooses the genre from your prompt, and naming a theme overrides it.
+
+<Genres />
+
+## Themes
+
+{THEMES.length} named themes, each with a preview. Ask for one by name.
+
+<ThemeGallery />
+
+:::note Redesigning an existing page?
+Hallmark only touches a design that already exists when you name it: `/hallmark redesign <path>`. Any other change to an existing design is done as asked, in the project's own system.
+:::
+
+## Credits
+
+Powered by Together AI. Vendored from [nutlope/hallmark](https://github.com/nutlope/hallmark), with its `LICENSE` and a `PROVENANCE.txt` kept in the skill folder.
