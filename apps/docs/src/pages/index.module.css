@@ -135,7 +135,7 @@
 	white-space: nowrap;
 }
 [data-theme="light"] .link {
-	color: #155e75;
+	color: var(--dai-accent-ink);
 }
 
 .skills {
@@ -169,7 +169,7 @@
 	font-weight: 600;
 }
 [data-theme="light"] .tag {
-	color: #155e75;
+	color: var(--dai-accent-ink);
 }
 .counts {
 	display: flex;
@@ -202,7 +202,7 @@
 	font-weight: 600;
 }
 [data-theme="light"] .cardLink {
-	color: #155e75;
+	color: var(--dai-accent-ink);
 }
 .planned {
 	display: flex;
@@ -273,7 +273,7 @@
 	color: var(--jt-accent);
 }
 [data-theme="light"] .pillarIcon {
-	color: #155e75;
+	color: var(--dai-accent-ink);
 }
 
 @media (max-width: 996px) {
