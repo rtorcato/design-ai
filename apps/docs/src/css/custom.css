@@ -1,0 +1,106 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: the mobile drawer must beat Infima's transform */
+/* Site theme: the shared design tokens + this project's accent (ink). */
+@import "./_jt-tokens.css";
+@import "./theme.css";
+
+:root {
+	--ifm-color-primary: #3f3f46;
+	--jt-accent: #3f3f46;
+	/* Darker shade for small accent text on light surfaces (AA). */
+	--dai-accent-ink: #3f3f46;
+}
+
+[data-theme="dark"] {
+	--ifm-color-primary: #e4e4e7;
+	--jt-accent: #e4e4e7;
+}
+
+::selection {
+	background: color-mix(in srgb, var(--jt-accent) 24%, transparent);
+}
+
+/* Mobile drawer: one flat menu (see src/theme/Navbar/MobileSidebar). */
+.navbar-sidebar__items,
+.navbar-sidebar__items.navbar-sidebar__items--show-secondary {
+	transform: translate3d(0, 0, 0) !important;
+}
+.navbar-sidebar__items > .navbar-sidebar__item:nth-child(2),
+.navbar-sidebar__back {
+	display: none !important;
+}
+.jt-mobile-menu {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 4px 0;
+	margin: 0;
+	list-style: none;
+}
+.jt-mobile-menu__link {
+	display: block;
+	padding: 12px 14px;
+	border-radius: 8px;
+	color: var(--jt-heading);
+	font-weight: 600;
+	font-size: 15px;
+	text-decoration: none;
+}
+.jt-mobile-menu__link:hover,
+.jt-mobile-menu__link:focus-visible {
+	background: var(--jt-surface2);
+	color: var(--jt-heading);
+	text-decoration: none;
+}
+.jt-mobile-menu__link--active {
+	background: var(--jt-accent-soft);
+	color: var(--jt-accent);
+}
+[data-theme="light"] .jt-mobile-menu__link--active {
+	color: var(--dai-accent-ink);
+}
+.jt-mobile-menu__external::after {
+	content: " ↗";
+	color: var(--jt-faint);
+	font-weight: 400;
+}
+
+/* Light mode active sidebar link: zinc-700 for WCAG AA contrast on the light accent-soft background */
+[data-theme="light"] .menu__link--active:not(.menu__link--sublist) {
+	color: var(--dai-accent-ink);
+}
+
+/* "Planned" rows in the skills sidebar. Not links. */
+.jt-planned-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: var(--ifm-menu-link-padding-vertical) var(--ifm-menu-link-padding-horizontal);
+	color: var(--jt-muted);
+	font-size: 0.95em;
+}
+.jt-planned-badge {
+	padding: 1px 8px;
+	border: 1px solid var(--jt-border);
+	border-radius: 999px;
+	color: var(--jt-muted);
+	font-size: 11px;
+}
+
+/* Light-mode Prism: vsLight's green for variables and flags is 4.2:1 on the code background; darken to pass AA. */
+[data-theme="light"] .token.variable,
+[data-theme="light"] .token.parameter {
+	color: #046c47 !important;
+}
+
+/* Accent is grey (ink): tell links and the active item apart from body text
+   by underline and weight, not by hue. */
+.theme-doc-markdown a:not(.theme-doc-card-container a):not([class*="anchor"]) {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.navbar__link--active,
+.menu__link--active:not(.menu__link--sublist),
+.jt-mobile-menu__link--active {
+	font-weight: 700;
+}
