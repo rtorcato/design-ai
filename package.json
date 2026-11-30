@@ -1,0 +1,27 @@
+{
+  "name": "design-ai",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Agent skills for design work: web and UI design, motion, and image generation.",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rtorcato/design-ai.git"
+  },
+  "scripts": {
+    "check": "biome check .",
+    "check:fix": "biome check --fix .",
+    "lint": "biome lint .",
+    "format": "biome format ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.7",
+    "@rtorcato/repo-ai": "^3.11.0",
+    "@rtorcato/repo-tooling": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
