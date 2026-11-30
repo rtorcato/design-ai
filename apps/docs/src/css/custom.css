@@ -1,18 +1,18 @@
 /* biome-ignore-all lint/complexity/noImportantStyles: the mobile drawer must beat Infima's transform */
-/* Site theme: the shared design tokens + this project's accent (cyan). */
+/* Site theme: the shared design tokens + this project's accent (ink). */
 @import "./_jt-tokens.css";
 @import "./theme.css";
 
 :root {
-	--ifm-color-primary: #0e7490;
-	--jt-accent: #0e7490;
+	--ifm-color-primary: #3f3f46;
+	--jt-accent: #3f3f46;
 	/* Darker shade for small accent text on light surfaces (AA). */
-	--dai-accent-ink: #155e75;
+	--dai-accent-ink: #3f3f46;
 }
 
 [data-theme="dark"] {
-	--ifm-color-primary: #22d3ee;
-	--jt-accent: #22d3ee;
+	--ifm-color-primary: #e4e4e7;
+	--jt-accent: #e4e4e7;
 }
 
 ::selection {
@@ -64,7 +64,7 @@
 	font-weight: 400;
 }
 
-/* Light mode active sidebar link: cyan-800 for WCAG AA contrast on the light accent-soft background */
+/* Light mode active sidebar link: zinc-700 for WCAG AA contrast on the light accent-soft background */
 [data-theme="light"] .menu__link--active:not(.menu__link--sublist) {
 	color: var(--dai-accent-ink);
 }
@@ -91,4 +91,16 @@
 [data-theme="light"] .token.variable,
 [data-theme="light"] .token.parameter {
 	color: #046c47 !important;
+}
+
+/* Accent is grey (ink): tell links and the active item apart from body text
+   by underline and weight, not by hue. */
+.theme-doc-markdown a:not(.theme-doc-card-container a):not([class*="anchor"]) {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.navbar__link--active,
+.menu__link--active:not(.menu__link--sublist),
+.jt-mobile-menu__link--active {
+	font-weight: 700;
 }
