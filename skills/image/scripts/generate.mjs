@@ -2,10 +2,10 @@
 // Route an image brief to a local backend (ComfyUI or Draw Things) and write a
 // reproducibility sidecar next to every output. Node 22+, built-ins only.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, realpathSync, rmSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SKILLS = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -75,8 +75,39 @@ export function describeDrawThings(preset, options, opts) {
 	};
 }
 
-export function sidecarPath(image) {
-	return image.replace(/\.[^./\\]+$/, "") + ".json";
+export function sidecarPath(image, n = 1) {
+	return image.replace(/\.[^./\\]+$/, "") + (n > 1 ? `-${n}` : "") + ".json";
+}
+
+// True if `file` sits inside `dir`. Both are resolved through symlinks when they exist.
+export function isInside(dir, file) {
+	const real = (p) => (existsSync(p) ? realpathSync(p) : resolve(p));
+	const rel = relative(real(dir), real(file));
+	return rel !== "" && !rel.startsWith("..") && !isAbsolute(rel);
+}
+
+// Image paths come from a child script's stdout. Keep only those under --out.
+export function containedImages(paths, out) {
+	return paths.filter((p) => {
+		if (isInside(out, p)) return true;
+		console.error(`ignored ${p}: not under --out ${out}`);
+		return false;
+	});
+}
+
+// Write the sidecar without clobbering anything: `wx` fails if the file (or a
+// symlink) already exists, so take the next free name instead.
+export async function writeSidecar(image, body) {
+	for (let n = 1; n <= 100; n++) {
+		const file = sidecarPath(image, n);
+		try {
+			await writeFile(file, body, { flag: "wx" });
+			return file;
+		} catch (err) {
+			if (err.code !== "EEXIST") throw err;
+		}
+	}
+	throw new Error(`no free sidecar name for ${image}`);
 }
 
 async function get(url) {
@@ -139,8 +170,8 @@ async function main() {
 			images = runBackend("draw-things/scripts/txt2img.mjs", args);
 			recipe = describeDrawThings(preset, found["draw-things"].options, { ...o, presetPath: o.preset });
 		}
-		for (const img of images) {
-			await writeFile(sidecarPath(img), `${JSON.stringify({ ...recipe, created: new Date().toISOString() }, null, 2)}\n`);
+		for (const img of containedImages(images, o.out)) {
+			await writeSidecar(img, `${JSON.stringify({ ...recipe, created: new Date().toISOString() }, null, 2)}\n`);
 			console.log(img);
 		}
 	} finally {

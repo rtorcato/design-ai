@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
-import { applyWorkflowSize, describeComfy, describeDrawThings, parseArgs, sidecarPath } from "./generate.mjs";
+import { applyWorkflowSize, containedImages, describeComfy, describeDrawThings, isInside, parseArgs, sidecarPath, writeSidecar } from "./generate.mjs";
 
 const workflow = {
 	1: { class_type: "CheckpointLoaderSimple", inputs: { ckpt_name: "sdxl.safetensors" } },
@@ -52,4 +55,30 @@ test("describeDrawThings falls back when the app reports no model", () => {
 test("sidecarPath swaps the extension", () => {
 	assert.equal(sidecarPath("output/a1b2-ComfyUI_00001_.png"), "output/a1b2-ComfyUI_00001_.json");
 	assert.equal(sidecarPath("out.v2/img.png"), "out.v2/img.json");
+});
+
+test("sidecarPath numbers alternates", () => {
+	assert.equal(sidecarPath("out/a.png", 2), "out/a-2.json");
+});
+
+test("containedImages drops paths outside --out", () => {
+	const root = mkdtempSync(join(tmpdir(), "gen-"));
+	const out = join(root, "out");
+	mkdirSync(out);
+	writeFileSync(join(out, "ok.png"), "");
+	writeFileSync(join(root, "x.png"), "");
+	symlinkSync(join(root, "x.png"), join(out, "link.png"));
+	const kept = containedImages([join(out, "ok.png"), join(out, "../x.png"), join(root, "x.png"), "/etc/x.png", join(out, "link.png")], out);
+	assert.deepEqual(kept, [join(out, "ok.png")]);
+	assert.equal(isInside(out, out), false);
+});
+
+test("writeSidecar never overwrites an existing file", async () => {
+	const out = mkdtempSync(join(tmpdir(), "gen-"));
+	const img = join(out, "a.png");
+	writeFileSync(join(out, "a.json"), "keep");
+	const file = await writeSidecar(img, "new");
+	assert.equal(file, join(out, "a-2.json"));
+	assert.equal(readFileSync(join(out, "a.json"), "utf8"), "keep");
+	assert.equal(readFileSync(file, "utf8"), "new");
 });
