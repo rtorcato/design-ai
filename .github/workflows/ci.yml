@@ -13,8 +13,8 @@ concurrency:
 permissions:
   contents: read
 
-# One job named `lint`: this repo has no build, typecheck or tests of its own
-# (skills and vendored scripts only), so the Biome check is the status check.
+# One job named `lint`: this repo has no build or typecheck. The Biome check,
+# the skill rules check and the vendored skills' own tests all run in it.
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -27,3 +27,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm check:skills
+      - run: pnpm test
