@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- `skills/image`: one entry point for image generation. Probes local ComfyUI and Draw Things, routes to `skills/comfyui` or `skills/draw-things`, and writes a `<name>.json` sidecar (prompt, negative prompt, backend, model, seed, size, workflow/preset) next to every output
 - `companions.json` and `scripts/install-companions.mjs`: install every companion skill (now including shadcn and apple-hig) in one pinned, idempotent command
 - `skills/mockup-capture`: desktop light/dark and phone stills, plus GIF and MP4 of a scripted interaction
 - `skills/web-assets`: responsive AVIF/WebP/fallback widths with a srcset snippet, social card and icon sizes, with before and after sizes
