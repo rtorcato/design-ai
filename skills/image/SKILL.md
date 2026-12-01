@@ -1,6 +1,7 @@
 ---
 name: image
 description: One entry point for image generation. Use when the user asks to generate, render or make an image and hasn't named a tool. Picks a local backend that answers (ComfyUI or Draw Things), otherwise points at a hosted companion skill, and saves a JSON sidecar next to every output so the result can be reproduced.
+requires: routes to comfyui · draw-things
 ---
 
 Take a brief, generate the image, keep the recipe. This skill routes to [`comfyui`](../comfyui/SKILL.md) or [`draw-things`](../draw-things/SKILL.md) and has no hosted-API code of its own.

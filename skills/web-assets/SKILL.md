@@ -1,6 +1,7 @@
 ---
 name: web-assets
 description: "Take generated or supplied images to web-ready assets: responsive AVIF, WebP and fallback widths with a srcset snippet, a 1200x630 social card, and favicon and app-icon sizes, with before and after byte sizes. Use after image generation, or when a page ships multi-megabyte PNGs."
+requires: AVIF · WebP · icons
 ---
 
 # web-assets
