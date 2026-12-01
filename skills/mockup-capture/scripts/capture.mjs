@@ -4,10 +4,10 @@
 // Playwright is resolved at run time (cwd, global npm root, NODE_PATH); ffmpeg is
 // needed only for --demo. No upload step: files land in --out (default output/).
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, realpathSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { delimiter, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const USAGE = `usage: capture.mjs <url|file.html> [--out dir] [--name base] [--demo steps.json] [--wait ms]
   Writes <name>-desktop-light.png, <name>-desktop-dark.png, <name>-phone.png (390 wide).
@@ -136,7 +136,7 @@ async function main() {
 	console.log(files.join("\n"));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
 	main().catch((e) => {
 		console.error(`mockup-capture: ${e.message}`);
 		process.exit(1);
