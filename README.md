@@ -19,7 +19,7 @@ with any agent that reads `SKILL.md` skills. The sibling repo
 | Skill | What it does | Origin |
 |---|---|---|
 | [`hallmark`](skills/hallmark/SKILL.md) | Designs websites and pages that look designed, not generated, from a set of genres and named themes | [nutlope/hallmark](https://github.com/nutlope/hallmark) (MIT) |
-| [`frontend-design`](skills/frontend-design/SKILL.md) | Distinctive, production-grade UI pages and components that avoid generic AI aesthetics | [anthropics/skills](https://github.com/anthropics/skills) (Apache 2.0), lightly modified |
+| [`frontend-design`](skills/frontend-design/SKILL.md) | Distinctive, production-grade UI pages and components that avoid generic AI aesthetics | [anthropics/skills](https://github.com/anthropics/skills) (Apache 2.0), unmodified |
 | [`stitch`](skills/stitch/SKILL.md) | Generate and manage UI screens with the Stitch MCP tools | Original |
 
 Each vendored skill carries its upstream licence and a `PROVENANCE.txt`.
