@@ -25,5 +25,6 @@ node scripts/install-companions.mjs --dry-run  # list only
 | Higgsfield image and video skills | `higgsfield-ai/skills` |
 | `shadcn` | `shadcn-ui/ui` |
 | `apple-hig` | `justinwetch/HIGAgentSkills` (Apple HIG text is not MIT) |
+| `brand-kit` | `rtorcato/brand-kit` (repo banner, social card and favicon via the brand-kit CLI) |
 
 The hosted image skills here, such as `nano-banana-2` and the Higgsfield set, are what the [image](/docs/skills/generated/image) skill points at when no local backend answers.
