@@ -14,6 +14,8 @@ node evals/run-evals.mjs <skill> --builds <dir> --save-reference   # promote thi
 
 Playwright is found from the current directory, the global npm root or `NODE_PATH` (not a dependency of this repo); set `MOCKUP_CAPTURE_CHROME` for a specific browser. Run the script tests with `node --test "evals/*.test.mjs"`.
 
+**Run it from a trusted directory.** Playwright is loaded from the current directory's `node_modules` first, so running this inside an untrusted checkout runs that checkout's code.
+
 ## Layout
 
 - `evals/<skill>/briefs.json`: `id`, `brief`, optional `name` and `expect.notes`.
