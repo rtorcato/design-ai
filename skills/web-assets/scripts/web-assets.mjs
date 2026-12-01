@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, delimiter, dirname, extname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const USAGE = `usage: web-assets.mjs <image> [--out dir] [--widths 480,960,1440] [--quality 78] [--social] [--icons]
   Responsive: <name>-<w>.avif, .webp and a .jpg (.png when the source has transparency),
@@ -120,7 +121,7 @@ async function main() {
 	console.log(`wrote ${written.length + 1} files to ${out}`);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	main().catch((e) => {
 		console.error(`web-assets: ${e.message}`);
 		process.exit(1);
