@@ -105,7 +105,7 @@ function runBackend(script, args) {
 		stdio: ["ignore", "pipe", "inherit"],
 	});
 	if (r.status !== 0) throw new Error(`${script} exited with ${r.status}`);
-	return r.stdout.split("\n").map((s) => s.trim()).filter(Boolean);
+	return r.stdout.split("\n").map((s) => s.trim()).filter((s) => /\.(png|jpe?g|webp)$/i.test(s));
 }
 
 async function main() {
