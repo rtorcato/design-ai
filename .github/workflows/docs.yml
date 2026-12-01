@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'apps/docs/**'
+      # Every skill gets a docs page, and the social card comes from brand/.
+      - 'skills/**'
+      - 'brand/**'
       # The landing and skill pages read the skill's own themes and previews.
       - 'skills/hallmark/references/themes/**'
       - 'skills/hallmark/references/macrostructures/**'

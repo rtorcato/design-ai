@@ -13,8 +13,8 @@ concurrency:
 permissions:
   contents: read
 
-# One job named `lint`: this repo has no build or typecheck. The Biome check,
-# the skill rules check and the vendored skills' own tests all run in it.
+# One job named `lint`: Biome, the skill rules check, the vendored skills' own tests,
+# then the docs typecheck and build, so a PR that breaks the docs site cannot go green.
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -29,6 +29,8 @@ jobs:
       - run: pnpm check
       - run: pnpm check:skills
       - run: pnpm test
+      - run: pnpm --filter @rtorcato/design-ai-docs typecheck
+      - run: pnpm --filter @rtorcato/design-ai-docs build
 
   # Single gate for branch protection: fails unless every job above passed.
   ci:
