@@ -83,6 +83,7 @@ const config: Config = {
 			defaultMode: 'dark',
 			respectPrefersColorScheme: true,
 		},
+		image: 'img/social-card.png',
 		// No npm link: design-ai isn't on npm (swift-common's site does the same).
 		navbar: {
 			title: 'design-ai',

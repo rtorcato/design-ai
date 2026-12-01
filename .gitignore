@@ -15,4 +15,5 @@ node_modules
 # docs site
 apps/docs/build/
 apps/docs/.docusaurus/
+apps/docs/docs/skills/generated/
 node_modules/
