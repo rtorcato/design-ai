@@ -1,0 +1,8 @@
+{
+  "width": 1024,
+  "height": 1024,
+  "steps": 30,
+  "cfg_scale": 7,
+  "batch_size": 1,
+  "negative_prompt": "blurry, low quality, watermark, text"
+}
