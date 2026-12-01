@@ -8,6 +8,8 @@ import { spawnSync } from 'node:child_process'
 import { readFileSync, realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
+// Pinned so a hijacked or broken `latest` can't change what runs.
+export const SKILLS_CLI = 'skills@1.9.1'
 const LIST = fileURLToPath(new URL('../companions.json', import.meta.url))
 
 export function loadCompanions(path = LIST) {
@@ -20,12 +22,14 @@ export function loadCompanions(path = LIST) {
 			throw new Error(`${c.source}: ref must be a full commit SHA`)
 		if (!Array.isArray(c.skills) || c.skills.length === 0)
 			throw new Error(`${c.source}: skills must be a non-empty list`)
+		for (const s of c.skills)
+			if (s !== '*' && !/^\w[\w.-]*$/.test(s)) throw new Error(`${c.source}: bad skill name: ${s}`)
 	}
 	return companions
 }
 
 export function buildArgs(c, { global = false } = {}) {
-	const args = ['--yes', 'skills', 'add', `${c.source}#${c.ref}`, '-y']
+	const args = ['--yes', SKILLS_CLI, 'add', `${c.source}#${c.ref}`, '-y']
 	for (const s of c.skills) args.push('-s', s)
 	if (global) args.push('-g')
 	return args

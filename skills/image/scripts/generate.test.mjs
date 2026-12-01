@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applyWorkflowSize, describeComfy, describeDrawThings, parseArgs, sidecarPath } from "./generate.mjs";
+import { applyWorkflowSize, describeComfy, describeDrawThings, freeSidecarPath, insideDir, parseArgs, sidecarPath } from "./generate.mjs";
 
 const workflow = {
 	1: { class_type: "CheckpointLoaderSimple", inputs: { ckpt_name: "sdxl.safetensors" } },
@@ -52,4 +52,17 @@ test("describeDrawThings falls back when the app reports no model", () => {
 test("sidecarPath swaps the extension", () => {
 	assert.equal(sidecarPath("output/a1b2-ComfyUI_00001_.png"), "output/a1b2-ComfyUI_00001_.json");
 	assert.equal(sidecarPath("out.v2/img.png"), "out.v2/img.json");
+});
+
+test("freeSidecarPath never reuses an existing sidecar", () => {
+	assert.equal(freeSidecarPath("o/a.png", () => false), "o/a.json");
+	const taken = new Set(["o/a.json", "o/a-2.json"]);
+	assert.equal(freeSidecarPath("o/a.png", (p) => taken.has(p)), "o/a-3.json");
+});
+
+test("insideDir rejects paths outside the output dir", () => {
+	assert.equal(insideDir("output", "output/a.png"), true);
+	assert.equal(insideDir("output", "output/../etc/a.png"), false);
+	assert.equal(insideDir("output", "/tmp/a.png"), false);
+	assert.equal(insideDir("output", "output"), false);
 });

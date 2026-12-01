@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SKILLS = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -79,6 +79,22 @@ export function sidecarPath(image) {
 	return image.replace(/\.[^./\\]+$/, "") + ".json";
 }
 
+// Never overwrite an existing file: a.json -> a-2.json -> a-3.json.
+export function freeSidecarPath(image, exists = existsSync) {
+	const base = sidecarPath(image);
+	if (!exists(base)) return base;
+	for (let n = 2; ; n++) {
+		const next = base.replace(/\.json$/, `-${n}.json`);
+		if (!exists(next)) return next;
+	}
+}
+
+// Image paths come from a child script's stdout; keep them under --out.
+export function insideDir(dir, file) {
+	const rel = relative(resolve(dir), resolve(file));
+	return rel !== "" && !rel.startsWith("..") && !isAbsolute(rel);
+}
+
 async function get(url) {
 	try {
 		const res = await fetch(url, { signal: AbortSignal.timeout(2000) });
@@ -140,7 +156,8 @@ async function main() {
 			recipe = describeDrawThings(preset, found["draw-things"].options, { ...o, presetPath: o.preset });
 		}
 		for (const img of images) {
-			await writeFile(sidecarPath(img), `${JSON.stringify({ ...recipe, created: new Date().toISOString() }, null, 2)}\n`);
+			if (!insideDir(o.out, img)) throw new Error(`backend reported an image outside --out: ${img}`);
+			await writeFile(freeSidecarPath(img), `${JSON.stringify({ ...recipe, created: new Date().toISOString() }, null, 2)}\n`);
 			console.log(img);
 		}
 	} finally {
