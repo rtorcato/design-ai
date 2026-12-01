@@ -6,4 +6,4 @@ Workflows and notes for local image generation with [ComfyUI](https://github.com
 - `models.md`: which checkpoints, LoRAs and upscalers a workflow needs, with download links. The weights themselves never go in git
 - `custom-nodes.md`: the custom nodes a workflow depends on, pinned to a commit
 
-A ComfyUI skill, once written, goes in `skills/comfyui/` so `npx skills add` finds it, and points back to this folder.
+The ComfyUI skill is in [`skills/comfyui/`](../skills/comfyui/SKILL.md) (so `npx skills add` finds it); it runs the workflows here.
