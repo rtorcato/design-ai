@@ -12,11 +12,14 @@ const LIST = fileURLToPath(new URL('../companions.json', import.meta.url))
 
 export function loadCompanions(path = LIST) {
 	const { companions } = JSON.parse(readFileSync(path, 'utf8'))
-	if (!Array.isArray(companions) || companions.length === 0) throw new Error('companions.json has no companions')
+	if (!Array.isArray(companions) || companions.length === 0)
+		throw new Error('companions.json has no companions')
 	for (const c of companions) {
 		if (!/^[\w.-]+\/[\w.-]+$/.test(c.source ?? '')) throw new Error(`bad source: ${c.source}`)
-		if (!/^[0-9a-f]{40}$/.test(c.ref ?? '')) throw new Error(`${c.source}: ref must be a full commit SHA`)
-		if (!Array.isArray(c.skills) || c.skills.length === 0) throw new Error(`${c.source}: skills must be a non-empty list`)
+		if (!/^[0-9a-f]{40}$/.test(c.ref ?? ''))
+			throw new Error(`${c.source}: ref must be a full commit SHA`)
+		if (!Array.isArray(c.skills) || c.skills.length === 0)
+			throw new Error(`${c.source}: skills must be a non-empty list`)
 	}
 	return companions
 }
@@ -49,6 +52,9 @@ function main(argv) {
 	return failed.length ? 1 : 0
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
+if (
+	process.argv[1] &&
+	realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
+) {
 	process.exitCode = main(process.argv.slice(2))
 }

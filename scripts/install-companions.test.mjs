@@ -10,6 +10,20 @@ test('companions.json is valid and pinned', () => {
 })
 
 test('buildArgs pins the ref and selects skills', () => {
-	const args = buildArgs({ source: 'a/b', ref: 'a'.repeat(40), skills: ['x', 'y'] }, { global: true })
-	assert.deepEqual(args, ['--yes', 'skills', 'add', `a/b#${'a'.repeat(40)}`, '-y', '-s', 'x', '-s', 'y', '-g'])
+	const args = buildArgs(
+		{ source: 'a/b', ref: 'a'.repeat(40), skills: ['x', 'y'] },
+		{ global: true }
+	)
+	assert.deepEqual(args, [
+		'--yes',
+		'skills',
+		'add',
+		`a/b#${'a'.repeat(40)}`,
+		'-y',
+		'-s',
+		'x',
+		'-s',
+		'y',
+		'-g',
+	])
 })
