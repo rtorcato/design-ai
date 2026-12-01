@@ -16,7 +16,7 @@
     "lint": "biome lint .",
     "format": "biome format .",
     "check:skills": "node scripts/check-skills.mjs",
-    "test": "node --test \"skills/*/scripts/**/*.test.mjs\""
+    "test": "node --test \"skills/*/scripts/**/*.test.mjs\" \"scripts/*.test.mjs\""
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.7",

@@ -10,11 +10,18 @@ Agent skills for design work: web and UI design, motion, and image generation (C
 
 ## Skills
 
-| Skill | What it does |
-|---|---|
-| [hallmark](/docs/skills/hallmark) | Designs websites and pages that look designed, not generated, from a set of genres and named themes. Vendored from [nutlope/hallmark](https://github.com/nutlope/hallmark) (MIT). |
+| Skill | What it does | Source |
+|---|---|---|
+| **Web and UI** | | |
+| [hallmark](/docs/skills/hallmark) | Designs websites and pages that look designed, not generated, from a set of genres and named themes. | [nutlope/hallmark](https://github.com/nutlope/hallmark) |
+| [frontend-design](/docs/skills/generated/frontend-design) | Builds distinctive, production-grade frontend interfaces with high design quality. | [anthropics/skills](https://github.com/anthropics/skills) |
+| [stitch](/docs/skills/generated/stitch) | Generates and manages UI screens with the Stitch MCP tools. | design-ai |
+| **Images** | | |
+| [web-assets](/docs/skills/generated/web-assets) | Takes generated or supplied images to web-ready assets: responsive AVIF and WebP, srcset and a social card. | design-ai |
+| **Review** | | |
+| [mockup-capture](/docs/skills/generated/mockup-capture) | Turns a page or prototype into a review set: light, dark and phone stills, plus an optional GIF and MP4. | design-ai |
 
-Planned: UI design, Motion, ComfyUI and Draw Things.
+Skills with a page get a link, so the image skills `image`, `comfyui` and `draw-things` are added here as they land.
 
 ## Where to next
 

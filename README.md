@@ -34,16 +34,28 @@ Each vendored skill carries its upstream licence and a `PROVENANCE.txt`.
 
 ## Companion skills
 
-These are installed from upstream rather than copied here, so they stay current or pinned by your own skills lock:
+Installed from upstream rather than copied here, each pinned to a commit in
+[`companions.json`](companions.json). One command installs the whole set and
+prints what it installed (re-running is safe):
 
-| Skills | Install |
+```bash
+node scripts/install-companions.mjs            # project scope
+node scripts/install-companions.mjs --global   # user scope
+node scripts/install-companions.mjs --dry-run  # list only
+```
+
+| Skills | Source |
 |---|---|
-| Motion: `animate`, `choreograph`, `gestures`, `break-ui` and 13 more | `npx skills add emilkowalski/skills` |
-| `magic-ui` | `npx skills add magicuidesign/magicui` |
-| `impeccable` | `npx skills add pbakaus/impeccable` |
-| `transitions-dev`, `transitions-polish` | `npx skills add Jakubantalik/transitions.dev` (licence forbids redistribution) |
-| `nano-banana-2` | `npx skills add inference-sh/skills` (no licence, so not copied here) |
-| `higgsfield-*` | `npx skills add higgsfield-ai/skills` |
+| Motion: `animate`, `choreograph`, `gestures`, `break-ui`, `apple-design` and more | `emilkowalski/skills` |
+| `magic-ui` | `magicuidesign/magicui` |
+| `impeccable` | `pbakaus/impeccable` |
+| `transitions-dev`, `transitions-polish` | `Jakubantalik/transitions.dev` (licence forbids redistribution) |
+| `nano-banana-2` | `inference-sh/skills` (no licence, so not copied here) |
+| `higgsfield-*` | `higgsfield-ai/skills` |
+| `shadcn` | `shadcn-ui/ui` |
+| `apple-hig` | `justinwetch/HIGAgentSkills` (Apple HIG text is not MIT) |
+
+The script only runs `npx skills add`; it never edits your `.claude/settings.json`.
 
 ## Install
 
