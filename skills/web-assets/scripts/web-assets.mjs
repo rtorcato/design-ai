@@ -38,6 +38,10 @@ export function parseArgs(argv) {
 	return o;
 }
 
+export function escapeAttr(s) {
+	return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
 export function fmtBytes(n) {
 	return n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`;
 }
@@ -96,12 +100,14 @@ async function main() {
 	}
 	const largest = widths[widths.length - 1];
 	const alt = "";
+	// File names go into HTML attributes: escape them.
+	const en = escapeAttr(name);
 	writeFileSync(
 		join(out, `${name}.snippet.html`),
 		`<picture>
-  <source type="image/avif" srcset="${srcset(name, widths, "avif")}" sizes="100vw">
-  <source type="image/webp" srcset="${srcset(name, widths, "webp")}" sizes="100vw">
-  <img src="${name}-${largest}.${fallbackExt}" srcset="${srcset(name, widths, fallbackExt)}" sizes="100vw" width="${largest}" alt="${alt}" loading="lazy" decoding="async">
+  <source type="image/avif" srcset="${srcset(en, widths, "avif")}" sizes="100vw">
+  <source type="image/webp" srcset="${srcset(en, widths, "webp")}" sizes="100vw">
+  <img src="${en}-${largest}.${fallbackExt}" srcset="${srcset(en, widths, fallbackExt)}" sizes="100vw" width="${largest}" alt="${alt}" loading="lazy" decoding="async">
 </picture>
 `,
 	);

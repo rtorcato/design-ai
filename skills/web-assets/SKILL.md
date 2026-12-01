@@ -26,6 +26,8 @@ The run prints the source size and each output size, and the saving at the large
 
 `sharp`, found from the current directory, the global npm root or `NODE_PATH`. It is not a dependency of this repo: `npm i -D sharp` where you run it.
 
+**Run it from a trusted directory.** sharp is loaded from the current directory's `node_modules` first, so running this inside an untrusted checkout runs that checkout's code.
+
 ## Choosing values
 
 - Pick widths from the layout: the rendered width and 2x of it. Three widths cover most pages.
