@@ -2,7 +2,7 @@
 // Submit an API-format ComfyUI workflow, wait for it, save the images.
 // Node 22+, built-ins only.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { parseArgs } from "node:util";
 
 const { values, positionals } = parseArgs({
@@ -80,7 +80,8 @@ for (const node of Object.values(entry.outputs)) {
 	for (const img of node.images ?? []) {
 		const q = new URLSearchParams({ filename: img.filename, subfolder: img.subfolder, type: img.type });
 		const bytes = Buffer.from(await (await api(`/view?${q}`)).arrayBuffer());
-		const dest = join(values.out, `${id.slice(0, 8)}-${img.filename}`);
+		// Both parts come from the server; strip any path segments so output stays under --out.
+		const dest = join(values.out, `${basename(id).slice(0, 8)}-${basename(img.filename)}`);
 		await writeFile(dest, bytes);
 		console.log(dest);
 	}
