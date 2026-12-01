@@ -55,8 +55,28 @@ node scripts/install-companions.mjs --dry-run  # list only
 | `shadcn` | `shadcn-ui/ui` |
 | `apple-hig` | `justinwetch/HIGAgentSkills` (Apple HIG text is not MIT) |
 | `brand-kit` | `rtorcato/brand-kit` (repo banner, social card and favicon via the brand-kit CLI) |
+| `agent-browser` | `vercel-labs/agent-browser` (drives a real browser to critique live pages; Apache 2.0) |
+| `mobile-ios-design` | `wshobson/agents` (MIT) |
+| `ios-accessibility` | `dadederk/iOS-Accessibility-Agent-Skill` (MIT) |
+| `magicpath` | `MagicPathAI/agent-skills` (no licence, so not copied here) |
 
 The script only runs `npx skills add`; it never edits your `.claude/settings.json`.
+
+Pencil, the editor behind `.pen` files, is an MCP server, not a skill, so it is
+not in `companions.json`. Install it separately if you work with `.pen` files.
+
+## Requirements
+
+Some skills need tools that are not skills and are never installed for you.
+`install-companions.mjs` prints a warning for each one it can't find; it never
+installs them and never fails because of them.
+
+| Tool | Needed by | macOS | Linux |
+|---|---|---|---|
+| Chrome or `chrome-headless-shell` | `hallmark` (render step, via puppeteer-core), `mockup-capture` | `brew install --cask google-chrome` | `apt install chromium` |
+| Playwright | `mockup-capture` | `npm i -D playwright && npx playwright install chromium` | same |
+| `ffmpeg` | `mockup-capture` (`--demo` GIF/MP4) | `brew install ffmpeg` | `apt install ffmpeg` |
+| `rsvg-convert` | `brand-kit` | `brew install librsvg` | `apt install librsvg2-bin` |
 
 ## Install
 
