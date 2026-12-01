@@ -19,6 +19,8 @@ Writes `<name>-desktop-light.png` (1440 wide), `<name>-desktop-dark.png`, `<name
 - `ffmpeg` and `ffprobe` on PATH, only for `--demo`.
 - If Playwright's own browser is the wrong revision, point `MOCKUP_CAPTURE_CHROME` at a Chromium or `chrome-headless-shell` binary. Prefer the headless shell: full Chrome headless can crop recorded video with a grey band.
 
+**Run it from a trusted directory.** Playwright is loaded from the current directory's `node_modules` first, so running this inside an untrusted checkout runs that checkout's code.
+
 ## Demo steps
 
 `steps.json` is an array run in order: `{"click":"#go"}`, `{"hover":"#go"}`, `{"fill":["#q","text"]}`, `{"press":"Enter"}`, `{"scroll":800}`, `{"wait":500}`.
