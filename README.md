@@ -21,6 +21,7 @@ with any agent that reads `SKILL.md` skills. The sibling repo
 | [`hallmark`](skills/hallmark/SKILL.md) | Designs websites and pages that look designed, not generated, from a set of genres and named themes | [nutlope/hallmark](https://github.com/nutlope/hallmark) (MIT) |
 | [`frontend-design`](skills/frontend-design/SKILL.md) | Distinctive, production-grade UI pages and components that avoid generic AI aesthetics | [anthropics/skills](https://github.com/anthropics/skills) (Apache 2.0), lightly modified |
 | [`stitch`](skills/stitch/SKILL.md) | Generate and manage UI screens with the Stitch MCP tools | Original |
+| [`image-ops`](skills/image-ops/SKILL.md) | Resize, convert, compress, remove backgrounds, upscale and vectorize existing images with local CLI tools | Original |
 
 Each vendored skill carries its upstream licence and a `PROVENANCE.txt`.
 
@@ -30,6 +31,7 @@ Each vendored skill carries its upstream licence and a `PROVENANCE.txt`.
 |---|---|
 | [`comfyui/`](comfyui/) | ComfyUI workflows, plus the models and custom nodes they need (listed, never committed) |
 | [`draw-things/`](draw-things/) | Draw Things scripts and presets |
+| [`image-ops/`](image-ops/) | Install notes and batch scripts for ImageMagick, libvips, rembg, vtracer and the PNG/SVG optimisers |
 
 ## Companion skills
 
