@@ -1,0 +1,49 @@
+{
+  "$comment": "Companion skills installed from upstream, never copied here. `ref` pins a commit; bump it on purpose. Read by scripts/install-companions.mjs.",
+  "companions": [
+    {
+      "source": "emilkowalski/skills",
+      "ref": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "skills": ["*"],
+      "note": "motion skills (animate, choreograph, gestures, break-ui and more) plus apple-design"
+    },
+    {
+      "source": "magicuidesign/magicui",
+      "ref": "1ac985adca3cdfab9b1739253fd14209687c4e9c",
+      "skills": ["magic-ui"]
+    },
+    {
+      "source": "pbakaus/impeccable",
+      "ref": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "skills": ["impeccable"]
+    },
+    {
+      "source": "Jakubantalik/transitions.dev",
+      "ref": "20d70c1262bf721c0300c2946cbe1fc7605a555c",
+      "skills": ["transitions-dev", "transitions-polish"],
+      "note": "licence forbids redistribution"
+    },
+    {
+      "source": "inference-sh/skills",
+      "ref": "7d428d0d24983303e0e5e8be5101278511701aee",
+      "skills": ["nano-banana-2"],
+      "note": "no licence, so not copied here"
+    },
+    {
+      "source": "higgsfield-ai/skills",
+      "ref": "27000402070db19d958789d05b3b52b6f4718d7c",
+      "skills": ["*"]
+    },
+    {
+      "source": "shadcn-ui/ui",
+      "ref": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      "skills": ["shadcn"]
+    },
+    {
+      "source": "justinwetch/HIGAgentSkills",
+      "ref": "2206ff935b4affa9ad249a5399a3e8e29f5f6edd",
+      "skills": ["apple-hig"],
+      "note": "Apple HIG text is not MIT"
+    }
+  ]
+}

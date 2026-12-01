@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- `companions.json` and `scripts/install-companions.mjs`: install every companion skill (now including shadcn and apple-hig) in one pinned, idempotent command
 - `skills/mockup-capture`: desktop light/dark and phone stills, plus GIF and MP4 of a scripted interaction
 - `skills/web-assets`: responsive AVIF/WebP/fallback widths with a srcset snippet, social card and icon sizes, with before and after sizes
 - `evals/`: fixed briefs per skill (6 hallmark briefs from upstream) and `run-evals.mjs` for a side-by-side reference/current report
