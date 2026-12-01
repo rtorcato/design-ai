@@ -54,6 +54,7 @@ node scripts/install-companions.mjs --dry-run  # list only
 | `higgsfield-*` | `higgsfield-ai/skills` |
 | `shadcn` | `shadcn-ui/ui` |
 | `apple-hig` | `justinwetch/HIGAgentSkills` (Apple HIG text is not MIT) |
+| `brand-kit` | `rtorcato/brand-kit` (repo banner, social card and favicon via the brand-kit CLI) |
 
 The script only runs `npx skills add`; it never edits your `.claude/settings.json`.
 
