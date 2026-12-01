@@ -5,7 +5,14 @@
 // for a human to compare. Playwright is resolved at run time (cwd, global npm
 // root, NODE_PATH); it is not a dependency of this repo.
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+	copyFileSync,
+	existsSync,
+	mkdirSync,
+	realpathSync,
+	readFileSync,
+	writeFileSync,
+} from 'node:fs'
 import { createRequire } from 'node:module'
 import { delimiter, dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -158,7 +165,10 @@ async function main() {
 	if (o.saveReference) console.log(`saved references to ${refDir}`)
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (
+	process.argv[1] &&
+	realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
+) {
 	main().catch((e) => {
 		console.error(`run-evals: ${e.message}`)
 		process.exit(1)
