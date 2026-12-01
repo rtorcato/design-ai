@@ -1,6 +1,7 @@
 ---
 name: mockup-capture
 description: "Turn a page, prototype or local HTML file into a review set: desktop light, desktop dark and phone stills, plus an optional GIF and MP4 of a scripted interaction. Use when the user wants screenshots or a motion preview of a design to review or share."
+requires: Playwright
 ---
 
 # mockup-capture

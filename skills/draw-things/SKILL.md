@@ -1,6 +1,7 @@
 ---
 name: draw-things
 description: Generate images with the Draw Things app on macOS through its local HTTP API. Use when the user asks to generate or render an image with Draw Things, or wants a local text-to-image render on the Mac without ComfyUI. Sends a request to the local server and saves the image under output/.
+requires: macOS only
 ---
 
 Generate an image with Draw Things' local API server (Automatic1111-style endpoints). Presets and notes live in [`draw-things/`](../../draw-things/) at the repo root.

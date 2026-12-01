@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type * as Preset from '@docusaurus/preset-classic'
 import type { Config } from '@docusaurus/types'
@@ -19,6 +19,53 @@ const hallmarkCounts = {
 	layouts: readdirSync(join(HALLMARK, 'macrostructures')).filter((f) => f.endsWith('.md')).length,
 }
 
+// The skills grid on the landing page is built from skills/*/SKILL.md, so it can't
+// fall behind the repo. Bundled upstream skills are shown under Companions instead.
+const BUNDLED = new Set(['hallmark', 'frontend-design'])
+const SKILLS_DIR = join(__dirname, '../../skills')
+
+function frontmatter(text: string): Record<string, string> {
+	const m = text.replace(/^﻿/, '').match(/^---\r?\n([\s\S]*?)\r?\n---/)
+	const out: Record<string, string> = {}
+	for (const line of (m?.[1] ?? '').split(/\r?\n/)) {
+		const kv = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/)
+		if (kv) out[kv[1]] = kv[2].trim().replace(/^(["'])(.*)\1$/, '$2')
+	}
+	return out
+}
+
+/** First sentence of a description, for the card body. */
+function firstSentence(text: string): string {
+	const m = text.match(/^.*?[.!?](?=\s|$)/)
+	const sentence = (m ? m[0] : text).trim()
+	// A long first sentence with a colon: keep the part before it.
+	return sentence.length > 110 && sentence.includes(':') ? `${sentence.split(':')[0]}.` : sentence
+}
+
+// Pipeline order first, anything new after it alphabetically.
+const ORDER = ['image', 'comfyui', 'draw-things', 'mockup-capture', 'web-assets', 'stitch']
+const rank = (n: string): number => (ORDER.includes(n) ? ORDER.indexOf(n) : ORDER.length)
+
+// `status` is optional frontmatter: `in-review` while the skill's PR is open.
+const ownSkills = readdirSync(SKILLS_DIR, { withFileTypes: true })
+	.filter((d) => d.isDirectory() && !BUNDLED.has(d.name))
+	.filter((d) => existsSync(join(SKILLS_DIR, d.name, 'SKILL.md')))
+	.map((d) => {
+		const fm = frontmatter(readFileSync(join(SKILLS_DIR, d.name, 'SKILL.md'), 'utf8'))
+		return {
+			name: d.name,
+			summary: firstSentence(fm.description ?? ''),
+			requires: fm.requires ?? '',
+			status: fm.status === 'in-review' ? 'In review' : 'Shipped',
+		}
+	})
+	.sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name))
+
+// The eight pinned upstream sources shown in the companion install box.
+const companionSources: string[] = JSON.parse(
+	readFileSync(join(__dirname, '../../companions.json'), 'utf8')
+).companions.map((c: { source: string }) => c.source)
+
 const config: Config = {
 	title: 'design-ai',
 	tagline: 'Pages, motion and images, designed by your agent.',
@@ -30,7 +77,7 @@ const config: Config = {
 	organizationName: 'rtorcato',
 	projectName: 'design-ai',
 
-	customFields: { hallmarkCounts },
+	customFields: { hallmarkCounts, ownSkills, companionSources },
 
 	onBrokenLinks: 'warn',
 

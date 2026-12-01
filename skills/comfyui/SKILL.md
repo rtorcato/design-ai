@@ -1,6 +1,7 @@
 ---
 name: comfyui
 description: Generate images with a local ComfyUI server. Use when the user asks to generate or render an image with ComfyUI, run a ComfyUI workflow, or make a text-to-image render locally. Submits an API-format workflow to the server, waits for it, and saves the image under output/.
+requires: needs ComfyUI running
 ---
 
 Run an API-format ComfyUI workflow against the local server and save the result. Workflows, model notes and custom-node notes live in [`comfyui/`](../../comfyui/) at the repo root.

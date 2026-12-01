@@ -2,6 +2,7 @@
 name: stitch
 model: haiku
 description: Step-by-step guide for generating and managing UI screens using the Stitch MCP tools.
+requires: needs Stitch MCP
 ---
 
 Use this workflow when generating UI designs with Stitch:
