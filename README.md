@@ -18,9 +18,31 @@ with any agent that reads `SKILL.md` skills. The sibling repo
 
 | Skill | What it does | Origin |
 |---|---|---|
-| [`hallmark`](skills/hallmark/SKILL.md) | Designs websites and pages that look designed, not generated, from a set of genres and named themes | Vendored from [nutlope/hallmark](https://github.com/nutlope/hallmark) (MIT), see its `PROVENANCE.txt` |
+| [`hallmark`](skills/hallmark/SKILL.md) | Designs websites and pages that look designed, not generated, from a set of genres and named themes | [nutlope/hallmark](https://github.com/nutlope/hallmark) (MIT) |
+| [`frontend-design`](skills/frontend-design/SKILL.md) | Distinctive, production-grade UI pages and components that avoid generic AI aesthetics | [anthropics/skills](https://github.com/anthropics/skills) (Apache 2.0), lightly modified |
+| [`stitch`](skills/stitch/SKILL.md) | Generate and manage UI screens with the Stitch MCP tools | Original |
 
-Planned: UI design and motion skills, ComfyUI workflows and Draw Things.
+Each vendored skill carries its upstream licence and a `PROVENANCE.txt`.
+
+## Tools
+
+| Folder | What's in it |
+|---|---|
+| [`comfyui/`](comfyui/) | ComfyUI workflows, plus the models and custom nodes they need (listed, never committed) |
+| [`draw-things/`](draw-things/) | Draw Things scripts and presets |
+
+## Companion skills
+
+These are installed from upstream rather than copied here, so they stay current or pinned by your own skills lock:
+
+| Skills | Install |
+|---|---|
+| Motion: `animate`, `choreograph`, `gestures`, `break-ui` and 13 more | `npx skills add emilkowalski/skills` |
+| `magic-ui` | `npx skills add magicuidesign/magicui` |
+| `impeccable` | `npx skills add pbakaus/impeccable` |
+| `transitions-dev`, `transitions-polish` | `npx skills add Jakubantalik/transitions.dev` (licence forbids redistribution) |
+| `nano-banana-2` | `npx skills add inference-sh/skills` (no licence, so not copied here) |
+| `higgsfield-*` | `npx skills add higgsfield-ai/skills` |
 
 ## Install
 
