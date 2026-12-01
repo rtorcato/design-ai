@@ -4,6 +4,6 @@ Scripts and presets for [Draw Things](https://drawthings.ai), the native macOS a
 
 - `scripts/`: Draw Things JavaScript scripts
 - `presets/`: exported generation configurations
-- HTTP API notes go here once used (Draw Things can serve a local API compatible with the Automatic1111 endpoints)
+- HTTP API: Draw Things can serve a local API compatible with the Automatic1111 endpoints (`POST /sdapi/v1/txt2img`, default port 7860)
 
-A Draw Things skill, once written, goes in `skills/draw-things/` and points back to this folder.
+The Draw Things skill is in [`skills/draw-things/`](../skills/draw-things/SKILL.md) (so `npx skills add` finds it); it sends the presets here to the local API.
