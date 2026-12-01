@@ -29,3 +29,11 @@ jobs:
       - run: pnpm check
       - run: pnpm check:skills
       - run: pnpm test
+
+  # Single gate for branch protection: fails unless every job above passed.
+  ci:
+    if: always()
+    needs: [lint]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.lint.result }}" = "success"

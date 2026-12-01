@@ -4,7 +4,7 @@
   "private": true,
   "description": "Agent skills for design work: web and UI design, motion, and image generation.",
   "type": "module",
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.25.1",
   "license": "MIT",
   "repository": {
     "type": "git",
