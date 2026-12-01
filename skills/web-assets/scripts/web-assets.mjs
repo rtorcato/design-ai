@@ -5,7 +5,7 @@
 // --out (default output/web-assets/<name>/). sharp is resolved at run time (cwd,
 // global npm root, NODE_PATH), so this repo carries no dependency on it.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, delimiter, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -121,7 +121,7 @@ async function main() {
 	console.log(`wrote ${written.length + 1} files to ${out}`);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
 	main().catch((e) => {
 		console.error(`web-assets: ${e.message}`);
 		process.exit(1);
