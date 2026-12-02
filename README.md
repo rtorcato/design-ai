@@ -23,6 +23,7 @@ with any agent that reads `SKILL.md` skills. The sibling repo
 | [`stitch`](skills/stitch/SKILL.md) | Generate and manage UI screens with the Stitch MCP tools | Original |
 | [`image`](skills/image/SKILL.md) | One entry point for image generation: picks a local ComfyUI or Draw Things server, or points at a hosted companion skill, and saves a reproducibility sidecar next to every output | Original |
 | [`mflux`](skills/mflux/SKILL.md) | Generate, edit and upscale images locally on Apple Silicon (Z-Image, FLUX.2, Qwen Image, SeedVR2, ...) | Original |
+| [`image-ops`](skills/image-ops/SKILL.md) | Resize, convert, compress, remove backgrounds, upscale and vectorize existing images with local CLI tools | Original |
 
 Each vendored skill carries its upstream licence and a `PROVENANCE.txt`.
 
@@ -33,6 +34,7 @@ Each vendored skill carries its upstream licence and a `PROVENANCE.txt`.
 | [`comfyui/`](comfyui/) | ComfyUI workflows, plus the models and custom nodes they need (listed, never committed) |
 | [`draw-things/`](draw-things/) | Draw Things scripts and presets |
 | [`mflux/`](mflux/) | mflux install notes, prompts and batch scripts |
+| [`image-ops/`](image-ops/) | Install notes and batch scripts for ImageMagick, libvips, rembg, vtracer and the PNG/SVG optimisers |
 
 ## Sharing a mockup preview (optional)
 
