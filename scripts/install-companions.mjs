@@ -5,7 +5,9 @@
 //
 //   node scripts/install-companions.mjs [--global] [--dry-run]
 import { spawnSync } from 'node:child_process'
-import { readFileSync, realpathSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { delimiter, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const LIST = fileURLToPath(new URL('../companions.json', import.meta.url))
@@ -38,11 +40,77 @@ export function buildArgs(c, { global = false } = {}) {
 	return args
 }
 
+// Tools the skills need that this script never installs. Each check is read-only.
+// `found` takes a probe: which(cmd) and exists(path).
+const CHROME_PATHS = [
+	'/Applications/Google Chrome.app',
+	'/Applications/Chromium.app',
+	'/usr/bin/google-chrome',
+	'/usr/bin/chromium',
+	'/usr/bin/chromium-browser',
+]
+export const TOOLS = [
+	{
+		name: 'Chrome or chrome-headless-shell',
+		needed: 'hallmark (render step), mockup-capture',
+		found: ({ which, exists, env }) =>
+			Boolean(env.MOCKUP_CAPTURE_CHROME && exists(env.MOCKUP_CAPTURE_CHROME)) ||
+			['google-chrome', 'chromium', 'chromium-browser', 'chrome-headless-shell'].some(which) ||
+			CHROME_PATHS.some(exists),
+		install: 'macOS: brew install --cask google-chrome | Linux: apt install chromium',
+	},
+	{
+		name: 'Playwright',
+		needed: 'mockup-capture',
+		found: ({ npmRoots, exists }) => npmRoots.some((r) => exists(`${r}/playwright`)),
+		install: 'npm i -D playwright && npx playwright install chromium',
+	},
+	{
+		name: 'ffmpeg',
+		needed: 'mockup-capture (--demo GIF/MP4)',
+		found: ({ which }) => which('ffmpeg'),
+		install: 'macOS: brew install ffmpeg | Linux: apt install ffmpeg',
+	},
+	{
+		name: 'rsvg-convert',
+		needed: 'brand-kit',
+		found: ({ which }) => which('rsvg-convert'),
+		install: 'macOS: brew install librsvg | Linux: apt install librsvg2-bin',
+	},
+]
+
+export function missingTools(probe, tools = TOOLS) {
+	return tools.filter((t) => !t.found(probe))
+}
+
+function realProbe() {
+	const run = (cmd, args) => spawnSync(cmd, args, { encoding: 'utf8' })
+	const npmRoot = run('npm', ['root', '-g'])
+	return {
+		env: process.env,
+		which: (cmd) => run('which', [cmd]).status === 0,
+		exists: existsSync,
+		npmRoots: [
+			join(process.cwd(), 'node_modules'),
+			...(npmRoot.status === 0 ? [npmRoot.stdout.trim()] : []),
+			...(process.env.NODE_PATH ?? '').split(delimiter).filter(Boolean),
+			join(homedir(), 'node_modules'),
+		],
+	}
+}
+
+// Warn only: never install anything, never change the exit code.
+function warnMissingTools() {
+	for (const t of missingTools(realProbe()))
+		console.warn(`warning: ${t.name} not found (needed by ${t.needed}). Install: ${t.install}`)
+}
+
 function main(argv) {
 	const global = argv.includes('--global')
 	const dry = argv.includes('--dry-run')
 	const done = []
 	const failed = []
+	warnMissingTools()
 	for (const c of loadCompanions()) {
 		const label = `${c.source}@${c.ref.slice(0, 7)} (${c.skills.join(', ')})`
 		if (dry) {
