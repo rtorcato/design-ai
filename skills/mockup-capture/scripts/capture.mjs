@@ -2,19 +2,22 @@
 // Turns a URL or local HTML file into a review set: desktop light, desktop dark and
 // phone stills, plus an optional GIF and MP4 of a scripted interaction.
 // Playwright is resolved at run time (cwd, global npm root, NODE_PATH); ffmpeg is
-// needed only for --demo. No upload step: files land in --out (default output/).
+// needed only for --demo. Files land in --out (default output/); set MOCKUP_SHARE_* env vars to also upload (see share.mjs).
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, realpathSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { delimiter, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { shareFiles } from "./share.mjs";
 
 const USAGE = `usage: capture.mjs <url|file.html> [--out dir] [--name base] [--demo steps.json] [--wait ms]
   Writes <name>-desktop-light.png, <name>-desktop-dark.png, <name>-phone.png (390 wide).
   --demo steps.json  also records <name>-demo.mp4 and <name>-demo.gif. Steps is a JSON array of
                      {"click":sel} {"hover":sel} {"fill":[sel,text]} {"press":key} {"scroll":y} {"wait":ms}.
   --wait ms          extra settle time before each still (default 300).
-  MOCKUP_CAPTURE_CHROME=<path> uses that browser instead of Playwright's own download.`;
+  MOCKUP_CAPTURE_CHROME=<path> uses that browser instead of Playwright's own download.
+  MOCKUP_SHARE_ENDPOINT, _BUCKET, _PUBLIC_URL, _ACCESS_KEY_ID, _SECRET_ACCESS_KEY (optional _REGION, _PREFIX)
+                     upload the files to an S3-compatible store and print their public URLs. Unset: skipped.`;
 
 export function parseArgs(argv) {
 	const opts = { out: "output", name: "mockup", wait: 300 };
@@ -134,6 +137,8 @@ async function main() {
 		await browser.close();
 	}
 	console.log(files.join("\n"));
+	const shared = await shareFiles(files);
+	if (shared?.length) console.log(`\nshared:\n${shared.map((s) => s.url).join("\n")}`);
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
