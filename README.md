@@ -32,6 +32,22 @@ Each vendored skill carries its upstream licence and a `PROVENANCE.txt`.
 | [`comfyui/`](comfyui/) | ComfyUI workflows, plus the models and custom nodes they need (listed, never committed) |
 | [`draw-things/`](draw-things/) | Draw Things scripts and presets |
 
+## Sharing a mockup preview (optional)
+
+`mockup-capture` can upload its screenshots, GIF and MP4 to any S3-compatible store (Cloudflare R2, AWS S3, MinIO) and print a public URL for each. It is off unless you set these env vars; with none set, files stay in `output/` and nothing is uploaded.
+
+```bash
+export MOCKUP_SHARE_ENDPOINT="https://<account-id>.r2.cloudflarestorage.com"
+export MOCKUP_SHARE_BUCKET="<bucket-name>"
+export MOCKUP_SHARE_PUBLIC_URL="https://<public-host-for-the-bucket>"
+export MOCKUP_SHARE_ACCESS_KEY_ID="<access-key-id>"
+export MOCKUP_SHARE_SECRET_ACCESS_KEY="<secret-access-key>"
+# optional: MOCKUP_SHARE_REGION (default "auto"), MOCKUP_SHARE_PREFIX (default: random folder)
+node skills/mockup-capture/scripts/capture.mjs page.html
+```
+
+Credentials are read from the environment only and are never written to disk or printed. **Privacy:** anyone with a URL can open the file. Don't upload mockups of unreleased work to a publicly listed bucket; use a private bucket with unguessable paths (the default random folder helps) or leave the variables unset.
+
 ## Companion skills
 
 Installed from upstream rather than copied here, each pinned to a commit in

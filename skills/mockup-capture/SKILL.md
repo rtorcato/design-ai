@@ -6,7 +6,7 @@ requires: Playwright
 
 # mockup-capture
 
-One command from a URL or HTML file to a review set. Files go to `output/` (gitignored); uploading or sharing them is the caller's call.
+One command from a URL or HTML file to a review set. Files go to `output/` (gitignored); sharing is optional and off by default (see Sharing).
 
 ```bash
 node <skill-dir>/scripts/capture.mjs <url|file.html> [--out output] [--name page] [--demo steps.json]
@@ -21,6 +21,24 @@ Writes `<name>-desktop-light.png` (1440 wide), `<name>-desktop-dark.png`, `<name
 - If Playwright's own browser is the wrong revision, point `MOCKUP_CAPTURE_CHROME` at a Chromium or `chrome-headless-shell` binary. Prefer the headless shell: full Chrome headless can crop recorded video with a grey band.
 
 **Run it from a trusted directory.** Playwright is loaded from the current directory's `node_modules` first, so running this inside an untrusted checkout runs that checkout's code.
+
+## Sharing
+
+Set these env vars and the files are also uploaded to any S3-compatible store (Cloudflare R2, AWS S3, MinIO), with each public URL printed after the file list:
+
+```bash
+export MOCKUP_SHARE_ENDPOINT="https://<account-id>.r2.cloudflarestorage.com"
+export MOCKUP_SHARE_BUCKET="<bucket-name>"
+export MOCKUP_SHARE_PUBLIC_URL="https://<public-host-for-the-bucket>"
+export MOCKUP_SHARE_ACCESS_KEY_ID="<access-key-id>"
+export MOCKUP_SHARE_SECRET_ACCESS_KEY="<secret-access-key>"
+# optional: MOCKUP_SHARE_REGION (default "auto"), MOCKUP_SHARE_PREFIX (default: random folder per run)
+```
+
+- Nothing set: no upload, local paths only, same as before. A partial config or a failed upload prints a warning and never fails the capture.
+- Credentials come from the environment only. They are never written to the repo or output files, and never printed.
+- The endpoint must be https (http only for localhost, e.g. MinIO).
+- **Privacy:** anyone with a URL can open the file. Mockups of unreleased work belong in a bucket that isn't publicly listed, or skip the step by leaving the variables unset. Check the stills before sharing.
 
 ## Demo steps
 
