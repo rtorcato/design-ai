@@ -22,6 +22,7 @@ with any agent that reads `SKILL.md` skills. The sibling repo
 | [`frontend-design`](skills/frontend-design/SKILL.md) | Distinctive, production-grade UI pages and components that avoid generic AI aesthetics | [anthropics/skills](https://github.com/anthropics/skills) (Apache 2.0), unmodified |
 | [`stitch`](skills/stitch/SKILL.md) | Generate and manage UI screens with the Stitch MCP tools | Original |
 | [`image`](skills/image/SKILL.md) | One entry point for image generation: picks a local ComfyUI or Draw Things server, or points at a hosted companion skill, and saves a reproducibility sidecar next to every output | Original |
+| [`mflux`](skills/mflux/SKILL.md) | Generate, edit and upscale images locally on Apple Silicon (Z-Image, FLUX.2, Qwen Image, SeedVR2, ...) | Original |
 
 Each vendored skill carries its upstream licence and a `PROVENANCE.txt`.
 
@@ -31,6 +32,7 @@ Each vendored skill carries its upstream licence and a `PROVENANCE.txt`.
 |---|---|
 | [`comfyui/`](comfyui/) | ComfyUI workflows, plus the models and custom nodes they need (listed, never committed) |
 | [`draw-things/`](draw-things/) | Draw Things scripts and presets |
+| [`mflux/`](mflux/) | mflux install notes, prompts and batch scripts |
 
 ## Sharing a mockup preview (optional)
 
