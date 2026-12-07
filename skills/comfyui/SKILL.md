@@ -27,6 +27,16 @@ node skills/comfyui/scripts/run.mjs comfyui/workflows/text-to-image-sdxl.json \
 - `--out` sets the folder (default `output/`, which is gitignored).
 - The script prints the saved file paths, one per line.
 
+## Review the run
+
+`run.mjs` writes no sidecar. To get a prompt and seed on the review page, run through the [`image` skill](../image/SKILL.md) (`generate.mjs`), which writes `<name>.json` next to each image. Then build the page and open it yourself after every run, rather than just printing the path:
+
+```sh
+node skills/image/scripts/review.mjs output --open
+```
+
+It shows every image in the folder as a contact sheet; the user picks variants and copies one instruction back to you. See the [review page guide](https://docs.torcato.dev/design-ai/docs/guides/review-page).
+
 ## 4. Add a workflow
 
 In ComfyUI, enable dev mode and use "Save (API Format)". Save it as `comfyui/workflows/<task>-<model>.json`, title the prompt nodes `Positive` and `Negative`, and list its checkpoints and custom nodes in `models.md` and `custom-nodes.md`.

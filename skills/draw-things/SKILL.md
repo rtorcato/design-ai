@@ -28,6 +28,16 @@ node skills/draw-things/scripts/txt2img.mjs \
 - `--out` sets the folder (default `output/`, which is gitignored). The script prints each saved path.
 - Fields the app doesn't recognise are ignored, so a preset may not change everything; compare the result with the app's own settings.
 
+## Review the run
+
+`txt2img.mjs` writes no sidecar. To get a prompt and seed on the review page, run through the [`image` skill](../image/SKILL.md) (`generate.mjs`), which writes `<name>.json` next to each image. Then build the page and open it yourself after every run, rather than just printing the path:
+
+```sh
+node skills/image/scripts/review.mjs output --open
+```
+
+It shows every image in the folder as a contact sheet; the user picks variants and copies one instruction back to you. See the [review page guide](https://docs.torcato.dev/design-ai/docs/guides/review-page).
+
 ## 3. Add a preset
 
 Export from the app, or copy a file in `draw-things/presets/` and edit it. Name it for what it sets, such as `landscape-1344x768.json`.

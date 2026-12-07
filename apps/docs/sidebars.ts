@@ -42,6 +42,7 @@ const sidebars: SidebarsConfig = {
 			? [label('Companion skills', 'section'), 'companion-skills']
 			: []),
 		label('Guides', 'section'),
+		'guides/review-page',
 		'guides/adding-a-skill',
 		'guides/vendoring-a-skill',
 	],

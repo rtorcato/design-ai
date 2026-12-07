@@ -83,3 +83,13 @@ magick icon-512.png -define icon:auto-resize=16,32,48 favicon.ico
 ```
 
 For a whole repo brand set (banner, social card, favicon) use brand-kit (`npx @rtorcato/brand-kit`) instead.
+
+## Review a batch
+
+After a batch that makes several versions of an image (crops, sizes, upscales, cutouts), put the outputs in one folder, then build the review page and open it yourself instead of describing each file:
+
+```sh
+node skills/image/scripts/review.mjs out --open
+```
+
+Edited images have no generation sidecar, so they show without a prompt or seed; the user can still pick, compare two side by side and type what should change. See the [review page guide](https://docs.torcato.dev/design-ai/docs/guides/review-page).
