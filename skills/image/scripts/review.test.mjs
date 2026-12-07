@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -123,5 +124,16 @@ test("build refuses empty folders, foreign files and an --out outside the folder
 		assert.throws(() => build(join(dir, "nope"), undefined), /not a folder/);
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
+	}
+});
+
+test("the page's shell quoting survives apostrophes, $ and spaces", () => {
+	const tpl = readFileSync(new URL("./review_template.html", import.meta.url), "utf8");
+	const line = tpl.split("\n").find((l) => l.startsWith("const sq = "));
+	assert.ok(line, "sq() not found in the template");
+	const sq = new Function(`${line}; return sq;`)();
+	for (const text of ["it's", "a $HOME `x` \"q\" 'b'", "$&", "plain", "two words", "''"]) {
+		const r = spawnSync("sh", ["-c", `printf %s ${sq(text)}`], { encoding: "utf8" });
+		assert.equal(r.stdout, text);
 	}
 });
