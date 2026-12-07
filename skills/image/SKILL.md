@@ -43,6 +43,18 @@ Next to every image the script writes `<name>.json`:
 
 `workflow` holds the workflow or preset path that was used. Draw Things generates with whichever model the app has selected; the script records it when the API reports it, otherwise `"app-selected"`. To reproduce a result, rerun with the same fields.
 
+## 5. Review the run
+
+After every run (even a single image), build the review page and open it yourself; don't just print the path:
+
+```sh
+node skills/image/scripts/review.mjs output --open
+```
+
+Use the folder you passed as `--out`. It writes `review.html` there: a contact sheet of every image with its prompt, seed, model and settings, from the sidecars. Tell the user to pick variants (`P`), type what should change (or click a chip), and **Copy the instruction**. When they paste it back, apply each change to the prompt, rerun with the same seed and settings from that image's sidecar, write the new images next to the old ones, rebuild and reopen the page. One page covers every backend in the folder, so a mixed run (mflux, ComfyUI, Draw Things) sits side by side. The page is offline (no network, nothing uploaded) and stores picks and notes in the browser's `localStorage`, keyed by folder. See the [review page guide](https://docs.torcato.dev/design-ai/docs/guides/review-page).
+
+The sidecar may also hold `steps` (a number), `seconds` (how long the run took) and `command` (the exact rerun command; the page uses it as is). The page reads only these fields.
+
 ## Rules
 
 - Outputs stay under `output/` (gitignored); never commit images.

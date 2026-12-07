@@ -52,6 +52,16 @@ mflux-generate-z-image-turbo \
 - **Check the model's licence before commercial use.** Several weights are non-commercial (DreamLite, FLUX.1 dev). The model's README links its licence.
 - Look at each result before reporting it. Describe what came out and any defects (hands, text, artefacts) rather than claiming success.
 
+## Review the run
+
+mflux doesn't write a sidecar. After a run, write `<name>.json` next to each image with the fields from the [`image` skill's sidecar](../image/SKILL.md) (`prompt`, `negative_prompt`, `backend: "mflux"`, `model`, `seed`, `size`, `steps`, `created`), then build and open the review page so the user can pick variants and send changes back:
+
+```sh
+node skills/image/scripts/review.mjs ./out --open
+```
+
+Open it yourself; don't just print the path. Without a sidecar an image still shows, but with no prompt or seed. See the [review page guide](https://docs.torcato.dev/design-ai/docs/guides/review-page).
+
 ## Python
 
 For batches or scripted variations, use the Python API with an inline-dependency `uv` script:

@@ -36,6 +36,16 @@ Each vendored skill carries its upstream licence and a `PROVENANCE.txt`.
 | [`mflux/`](mflux/) | mflux install notes, prompts and batch scripts |
 | [`image-ops/`](image-ops/) | Install notes and batch scripts for ImageMagick, libvips, rembg, vtracer and the PNG/SVG optimisers |
 
+## Review page for image runs
+
+After a run, the agent opens one offline HTML contact sheet of every image in the output folder, with each one's prompt, seed and model. Pick variants, type what should change (or click a chip: warmer, less text, new seeds), and copy one instruction back into the chat. It reads the `<name>.json` sidecars, works from `file://`, makes no network calls and uploads nothing.
+
+```bash
+node skills/image/scripts/review.mjs output/hero-desk --open
+```
+
+See the [review page guide](https://docs.torcato.dev/design-ai/docs/guides/review-page) for the panels, keys and how picks and notes are saved.
+
 ## Sharing a mockup preview (optional)
 
 `mockup-capture` can upload its screenshots, GIF and MP4 to any S3-compatible store (Cloudflare R2, AWS S3, MinIO) and print a public URL for each. It is off unless you set these env vars; with none set, files stay in `output/` and nothing is uploaded.
