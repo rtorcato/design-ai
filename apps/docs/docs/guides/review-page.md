@@ -9,6 +9,8 @@ After an image run, the agent writes a **review page**: one HTML contact sheet o
 
 ![The review page: sources, prompts and filters on the left, the contact sheet in the middle, the selected image and the instruction on the right.](/img/review-page.png)
 
+[**Try the demo**](pathname:///design-ai/demo/review-page/index.html): the real page, built by `review.mjs` from six sample images. It runs offline from the docs site and makes no network calls. The samples were made with FLUX.1 schnell (Apache-2.0), which allows publishing them.
+
 ## Open it
 
 The agent opens the page itself after every run. To build it yourself, point it at an output folder:

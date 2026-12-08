@@ -17,3 +17,4 @@ apps/docs/build/
 apps/docs/.docusaurus/
 apps/docs/docs/skills/generated/
 node_modules/
+apps/docs/static/demo/
