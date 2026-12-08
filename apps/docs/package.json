@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "generate": "node scripts/generate-skill-pages.mjs",
-    "start": "node scripts/generate-skill-pages.mjs && docusaurus start",
-    "dev": "node scripts/generate-skill-pages.mjs && docusaurus start",
-    "build": "node scripts/generate-skill-pages.mjs && docusaurus build",
+    "generate": "node scripts/generate-skill-pages.mjs && node scripts/build-review-demo.mjs",
+    "start": "node scripts/generate-skill-pages.mjs && node scripts/build-review-demo.mjs && docusaurus start",
+    "dev": "node scripts/generate-skill-pages.mjs && node scripts/build-review-demo.mjs && docusaurus start",
+    "build": "node scripts/generate-skill-pages.mjs && node scripts/build-review-demo.mjs && docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "typecheck": "tsc --noEmit"

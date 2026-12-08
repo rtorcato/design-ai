@@ -1,0 +1,10 @@
+{
+  "prompt": "a flat vector poster of a lighthouse on a cliff at dusk, bold shapes, limited palette",
+  "negative_prompt": "",
+  "backend": "mflux",
+  "model": "FLUX.1 schnell (q8)",
+  "seed": 11,
+  "size": { "width": 768, "height": 768 },
+  "steps": 4,
+  "created": "2026-12-08T15:38:44.000Z"
+}
