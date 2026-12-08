@@ -1,1 +1,10 @@
-{"prompt":"a calm studio desk with a sketchbook and an ink pen, soft morning light, 35mm photo","negative_prompt":"","backend":"mflux","model":"FLUX.1 schnell (q8)","seed":11,"size":{"width":768,"height":768},"steps":4,"created":"2026-12-08T15:07:31.000Z"}
+{
+  "prompt": "a calm studio desk with a sketchbook and an ink pen, soft morning light, 35mm photo",
+  "negative_prompt": "",
+  "backend": "mflux",
+  "model": "FLUX.1 schnell (q8)",
+  "seed": 11,
+  "size": { "width": 768, "height": 768 },
+  "steps": 4,
+  "created": "2026-12-08T15:07:31.000Z"
+}

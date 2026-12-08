@@ -18,7 +18,10 @@ mkdirSync(OUT, { recursive: true })
 cpSync(SRC, OUT, { recursive: true })
 // Run from static/ so the page shows the relative folder, not this machine's path.
 const PAGE = join(OUT, 'index.html')
-const r = spawnSync(process.execPath, [REVIEW, OUT, '--out', PAGE], { stdio: 'inherit', cwd: join(OUT, '../..') })
+const r = spawnSync(process.execPath, [REVIEW, OUT, '--out', PAGE], {
+	stdio: 'inherit',
+	cwd: join(OUT, '../..'),
+})
 if (r.status !== 0) process.exit(r.status ?? 1)
 // The page keys saved picks by the absolute folder; make that key path-free and stable.
 writeFileSync(PAGE, readFileSync(PAGE, 'utf8').split(OUT).join('demo/review-page'))
