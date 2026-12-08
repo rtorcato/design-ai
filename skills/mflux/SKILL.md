@@ -26,8 +26,9 @@ No mflux in the list: `uv tool install --upgrade mflux` (needs `uv`; `brew insta
 | Edit with several reference images, masks, RGBA | Qwen Image 2.1 | 8 Turbo / 40 Base |
 | Upscale an image | SeedVR2 | n/a |
 | Anime or illustration | Anima | 10 Turbo |
+| Output must ship (Apache-2.0): photos, illustrations, backgrounds, realistic placeholder content | FLUX.1 schnell (`mflux-generate --base-model schnell`) | 4 |
 
-Start with `z-image-turbo` unless the job needs one of the others. Each model has its own README under `src/mflux/models/<model>/` in [mflux-community/mflux](https://github.com/mflux-community/mflux) with its exact flags.
+Start with `z-image-turbo` unless the job needs one of the others. When the output will be published or shipped, use FLUX.1 schnell: it is Apache-2.0, unlike FLUX.1 dev (non-commercial). Each model has its own README under `src/mflux/models/<model>/` in [mflux-community/mflux](https://github.com/mflux-community/mflux) with its exact flags.
 
 ## Generate
 
@@ -43,6 +44,24 @@ mflux-generate-z-image-turbo \
 - Fix `--seed` while iterating on a prompt so only the prompt changes; vary it once the prompt is right.
 - Width and height should be multiples of 16. Generate at the aspect ratio you need instead of cropping.
 - Make a few small drafts (`--width 768 --height 432`) before one full-size render.
+
+## FLUX.1 schnell
+
+Good for photos, illustrations, backgrounds and realistic placeholder content in mockups. Weak at UI, icons, logos and text: keep those as HTML/SVG, or use Ideogram 4 or Ming-Image from the table.
+
+**The official Black Forest Labs repos are gated** and need a Hugging Face login. Use the ungated pre-quantized 8-bit build instead, which needs no login:
+
+```sh
+mflux-generate \
+  --model dhairyashil/FLUX.1-schnell-mflux-8bit --base-model schnell \
+  --steps 4 --width 768 --height 768 --seed 11 \
+  --prompt "a calm studio desk with a sketchbook and an ink pen, soft morning light, 35mm photo" \
+  --output ./out/desk.png
+```
+
+- It is already 8-bit, so don't add `-q`. Memory: about 12 to 13 GB of RAM while generating, and about 20 to 40 s per image on a 24 GB M4. On a 16 GB Mac, add `-q 4` and expect it to be tight.
+- The first run downloads the weights (about 17 GB in the Hugging Face cache); say so before starting.
+- A third-party quantized repo is not Black Forest Labs' own release. Check its model card for the licence before shipping output.
 
 ## Rules
 
