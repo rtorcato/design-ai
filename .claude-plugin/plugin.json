@@ -1,0 +1,20 @@
+{
+  "name": "design-ai",
+  "description": "Agent skills for design work: web and UI design, motion, and image generation with ComfyUI, Draw Things, mflux and hosted models. Unversioned: follows the default branch.",
+  "author": {
+    "name": "Richard Torcato",
+    "url": "https://github.com/rtorcato"
+  },
+  "homepage": "https://docs.torcato.dev/design-ai/",
+  "repository": "https://github.com/rtorcato/design-ai",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ui",
+    "image-generation",
+    "agent-skills",
+    "claude-skills",
+    "claude-code",
+    "claude-code-plugin"
+  ]
+}

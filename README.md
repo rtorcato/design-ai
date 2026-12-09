@@ -14,6 +14,27 @@ generation (ComfyUI, Draw Things and hosted models). Built for Claude, works
 with any agent that reads `SKILL.md` skills. The sibling repo
 [video-ai](https://github.com/rtorcato/video-ai) does the same for video.
 
+## Install
+
+In Claude Code, add the repo as a plugin marketplace and install the plugin:
+
+```
+/plugin marketplace add rtorcato/design-ai
+/plugin install design-ai@design-ai
+```
+
+That installs every skill under `skills/`. The plugin is unversioned and
+follows `main`.
+
+For any agent that reads `SKILL.md` skills:
+
+```bash
+npx skills add https://github.com/rtorcato/design-ai
+```
+
+Or copy a folder from `skills/` into your agent's skills directory (for Claude
+Code: `~/.claude/skills/`).
+
 ## Skills
 
 | Skill | What it does | Origin |
@@ -127,15 +148,6 @@ installs them and never fails because of them.
 | Playwright | `mockup-capture` | `npm i -D playwright && npx playwright install chromium` | same |
 | `ffmpeg` | `mockup-capture` (`--demo` GIF/MP4) | `brew install ffmpeg` | `apt install ffmpeg` |
 | `rsvg-convert` | `brand-kit` | `brew install librsvg` | `apt install librsvg2-bin` |
-
-## Install
-
-```bash
-npx skills add rtorcato/design-ai
-```
-
-Or copy a folder from `skills/` into your agent's skills directory (for Claude
-Code: `~/.claude/skills/`).
 
 ## License
 
