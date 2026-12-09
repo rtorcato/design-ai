@@ -10,13 +10,16 @@
     "type": "git",
     "url": "git+https://github.com/rtorcato/design-ai.git"
   },
+  "bin": {
+    "design-ai": "./cli/design-ai.mjs"
+  },
   "scripts": {
     "check": "biome check .",
     "check:fix": "biome check --fix .",
     "lint": "biome lint .",
     "format": "biome format .",
     "check:skills": "node scripts/check-skills.mjs",
-    "test": "node --test \"skills/*/scripts/**/*.test.mjs\" \"scripts/*.test.mjs\""
+    "test": "node --test \"skills/*/scripts/**/*.test.mjs\" \"scripts/*.test.mjs\" \"cli/*.test.mjs\""
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.7",
