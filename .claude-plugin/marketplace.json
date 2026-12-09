@@ -1,0 +1,15 @@
+{
+  "name": "design-ai",
+  "description": "Agent skills for design work: web and UI design, motion, and image generation.",
+  "owner": {
+    "name": "Richard Torcato",
+    "url": "https://github.com/rtorcato"
+  },
+  "plugins": [
+    {
+      "name": "design-ai",
+      "source": "./",
+      "description": "Every skill under skills/: web and UI design, mockup capture, web assets and local image generation and editing. Unversioned: tracks main."
+    }
+  ]
+}
