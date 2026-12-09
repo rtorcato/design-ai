@@ -13,9 +13,31 @@ const skillDoc = (name: string): string[] =>
 	[`skills/${name}`, `skills/generated/${name}`].filter(hasDoc).slice(0, 1)
 
 type Html = { type: 'html'; value: string; defaultStyle?: boolean }
-const label = (text: string, level: 'section' | 'group'): Html => ({
+type Item = string | Html | Category
+type Category = {
+	type: 'category'
+	label: string
+	className: string
+	collapsible: false
+	collapsed: false
+	items: Item[]
+}
+
+// Top-level section: the shared jt-sidebar-section style (shared-docs theme.css) turns a
+// non-collapsible category into a flat titled section with a divider above it.
+const section = (label: string, items: Item[]): Category => ({
+	type: 'category',
+	label,
+	className: 'jt-sidebar-section',
+	collapsible: false,
+	collapsed: false,
+	items,
+})
+
+// Sub-group label inside a section (not a link). Styled in custom.css.
+const group = (text: string): Html => ({
 	type: 'html',
-	value: `<span class="jt-nav-label jt-nav-label--${level}">${text}</span>`,
+	value: `<span class="jt-nav-group">${text}</span>`,
 })
 
 // Skills grouped by job, flat links.
@@ -27,25 +49,16 @@ const groups: { title: string; skills: string[] }[] = [
 
 const skillItems = groups.flatMap((g) => {
 	const ids = g.skills.flatMap(skillDoc)
-	return ids.length ? [label(g.title, 'group'), ...ids] : []
+	return ids.length ? [group(g.title), ...ids] : []
 })
 
 const sidebars: SidebarsConfig = {
 	docs: [
-		label('Get started', 'section'),
-		'intro',
-		'install',
-		'cli',
-		label('Skills', 'section'),
-		...skillItems,
+		section('Get started', ['intro', 'install', 'cli']),
+		section('Skills', skillItems),
 		// One link to the single companion page, once it exists.
-		...(hasDoc('companion-skills')
-			? [label('Companion skills', 'section'), 'companion-skills']
-			: []),
-		label('Guides', 'section'),
-		'guides/review-page',
-		'guides/adding-a-skill',
-		'guides/vendoring-a-skill',
+		...(hasDoc('companion-skills') ? [section('Companion skills', ['companion-skills'])] : []),
+		section('Guides', ['guides/review-page', 'guides/adding-a-skill', 'guides/vendoring-a-skill']),
 	],
 }
 
