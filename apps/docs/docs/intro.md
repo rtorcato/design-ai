@@ -28,9 +28,26 @@ Agent skills for design work: web and UI design, motion, and image generation (C
 
 Motion, shadcn, hosted image models and more are installed from upstream rather than copied here, each pinned to a commit. See [Companion skills](/docs/companion-skills).
 
+## The CLI
+
+An optional `design-ai` command lists every skill script and checks your machine before a job. It only forwards to the scripts in `skills/`, so the skills work the same without it.
+
+```bash
+git clone https://github.com/rtorcato/design-ai
+cd design-ai
+pnpm link --global
+design-ai doctor
+```
+
+- `design-ai --help` lists every subcommand, grouped by skill, for example `design-ai image generate` or `design-ai hallmark sloplint`.
+- `design-ai doctor` reports what is missing (Node, Playwright, Chrome, and the optional image backends) and prints a `fix:` line for each gap.
+
+See [The design-ai command](/docs/cli) for the full command map.
+
 ## Where to next
 
 - [Install](/docs/install) the skills.
+- Run the [CLI](/docs/cli), or skip it: every skill works on its own.
 - Generate an image with the [image](/docs/skills/generated/image) skill.
 - Read how [hallmark](/docs/skills/hallmark) works.
 - Learn how a skill is [added](/docs/guides/adding-a-skill) and [vendored](/docs/guides/vendoring-a-skill).
