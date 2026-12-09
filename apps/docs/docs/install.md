@@ -22,3 +22,7 @@ Or copy a folder from `skills/` into your agent's skills directory. For Claude C
 ```bash
 cp -R skills/hallmark ~/.claude/skills/
 ```
+
+## Optional command
+
+If you have cloned the repo, `design-ai` is an optional command that lists the skill scripts and runs `design-ai doctor` to check what your machine is missing. See [The design-ai command](./cli.md). The skills work without it.

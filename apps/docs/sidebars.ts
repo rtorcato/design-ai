@@ -35,6 +35,7 @@ const sidebars: SidebarsConfig = {
 		label('Get started', 'section'),
 		'intro',
 		'install',
+		'cli',
 		label('Skills', 'section'),
 		...skillItems,
 		// One link to the single companion page, once it exists.
