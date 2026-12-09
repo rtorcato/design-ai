@@ -95,6 +95,26 @@ The script only runs `npx skills add`; it never edits your `.claude/settings.jso
 Pencil, the editor behind `.pen` files, is an MCP server, not a skill, so it is
 not in `companions.json`. Install it separately if you work with `.pen` files.
 
+## Command line (optional)
+
+`design-ai` is a thin CLI over the scripts in `skills/`, so there is one place to see what the toolkit does and to check what is missing before a job starts. It forwards to each script with that script's own arguments and changes nothing about how they behave.
+
+```bash
+# from a clone of this repo
+pnpm link --global
+# or, without cloning
+npm i -g github:rtorcato/design-ai
+
+design-ai --help                       # every subcommand, grouped by skill
+design-ai doctor                       # Node, Playwright, Chrome, and which image backends are reachable
+design-ai hallmark sloplint <args>     # runs skills/hallmark/scripts/sloplint.mjs <args>
+design-ai image generate <args>        # runs skills/image/scripts/generate.mjs <args>
+```
+
+`doctor` exits non-zero when something required is missing (Node 22+, Playwright, Chrome or Chromium) and prints a fix line for each gap. ComfyUI, Draw Things, mflux, ffmpeg and image API keys are optional and show as "not set up". It never prints a key value.
+
+The skills do not depend on the CLI: every `SKILL.md` still works from its own folder with `node skills/<skill>/scripts/<script>.mjs`, and installing a skill by copying its folder is unchanged. The package stays `private`; it is not published to npm.
+
 ## Requirements
 
 Some skills need tools that are not skills and are never installed for you.
