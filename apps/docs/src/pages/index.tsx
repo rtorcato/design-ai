@@ -183,9 +183,7 @@ export default function Home(): ReactElement {
 							<div className={styles.cliLabel}>
 								<span>or use the CLI</span>
 							</div>
-							<CommandBlock
-								commands={['npm i -g github:rtorcato/design-ai', 'design-ai doctor']}
-							/>
+							<CommandBlock commands={['npm i -g github:rtorcato/design-ai', 'design-ai doctor']} />
 							<p className={styles.cliNote}>
 								<code>doctor</code> checks Node, Playwright, Chrome and your image backends.{' '}
 								<Link to="/docs/cli">CLI docs →</Link>
