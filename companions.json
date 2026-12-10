@@ -3,23 +3,23 @@
   "companions": [
     {
       "source": "emilkowalski/skills",
-      "ref": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "ref": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
       "skills": ["*"],
       "note": "motion skills (animate, choreograph, gestures, break-ui and more) plus apple-design"
     },
     {
       "source": "magicuidesign/magicui",
-      "ref": "1ac985adca3cdfab9b1739253fd14209687c4e9c",
+      "ref": "2ef6969696aa8ddea19dbaf9a77536285e318694",
       "skills": ["magic-ui"]
     },
     {
       "source": "pbakaus/impeccable",
-      "ref": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "ref": "ad1290b19b57d041fdf090c9bee0cdfd4fce32a3",
       "skills": ["impeccable"]
     },
     {
       "source": "Jakubantalik/transitions.dev",
-      "ref": "20d70c1262bf721c0300c2946cbe1fc7605a555c",
+      "ref": "9f8db05e4df868e45392defb0e5a4a1cf75693c7",
       "skills": ["transitions-dev", "transitions-polish"],
       "note": "licence forbids redistribution"
     },
@@ -36,7 +36,7 @@
     },
     {
       "source": "shadcn-ui/ui",
-      "ref": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      "ref": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
       "skills": ["shadcn"]
     },
     {
@@ -47,13 +47,13 @@
     },
     {
       "source": "rtorcato/brand-kit",
-      "ref": "bb7754a958c4990b43b05171b3118767cf444857",
+      "ref": "cb8e87da6d354d1acac06625b5d8a2a7e66e53ca",
       "skills": ["brand-kit"],
       "note": "repo banner, social card and favicon via the brand-kit CLI"
     },
     {
       "source": "vercel-labs/agent-browser",
-      "ref": "9a5f8e8a88ad01f63ec775c30773e506bd85c23e",
+      "ref": "a542c248bd03f90d1b40062ebd93b022c5eb896b",
       "skills": ["agent-browser"],
       "note": "drives a real browser to critique live pages; Apache 2.0, installed not copied"
     },
