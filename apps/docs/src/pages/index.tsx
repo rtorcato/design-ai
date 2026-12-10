@@ -179,6 +179,18 @@ export default function Home(): ReactElement {
 						<p className={styles.hint}>
 							Works with Claude Code and any agent the skills CLI supports.
 						</p>
+						<div className={styles.cli}>
+							<div className={styles.cliLabel}>
+								<span>or use the CLI</span>
+							</div>
+							<CommandBlock
+								commands={['npm i -g github:rtorcato/design-ai', 'design-ai doctor']}
+							/>
+							<p className={styles.cliNote}>
+								<code>doctor</code> checks Node, Playwright, Chrome and your image backends.{' '}
+								<Link to="/docs/cli">CLI docs →</Link>
+							</p>
+						</div>
 					</div>
 				</div>
 			</header>
