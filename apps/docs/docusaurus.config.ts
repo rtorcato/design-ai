@@ -161,6 +161,8 @@ const config: Config = {
 					items: [
 						{ label: 'Getting started', to: '/docs' },
 						{ label: 'Install', to: '/docs/install' },
+						{ label: 'CLI', to: '/docs/cli' },
+						{ label: 'Review', to: '/docs/guides/review-page' },
 						{ label: 'hallmark', to: '/docs/skills/hallmark' },
 						{ label: 'Adding a skill', to: '/docs/guides/adding-a-skill' },
 					],

@@ -58,7 +58,8 @@ const sidebars: SidebarsConfig = {
 		section('Skills', skillItems),
 		// One link to the single companion page, once it exists.
 		...(hasDoc('companion-skills') ? [section('Companion skills', ['companion-skills'])] : []),
-		section('Guides', ['guides/review-page', 'guides/adding-a-skill', 'guides/vendoring-a-skill']),
+		section('Review', ['guides/review-page']),
+		section('Guides', ['guides/adding-a-skill', 'guides/vendoring-a-skill']),
 	],
 }
 

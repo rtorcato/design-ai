@@ -1,5 +1,6 @@
 ---
 title: The design-ai command
+sidebar_label: CLI
 description: An optional command that lists and runs every design-ai skill script, and checks your machine with doctor before a job.
 ---
 
