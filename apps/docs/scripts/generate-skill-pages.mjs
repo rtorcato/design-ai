@@ -11,6 +11,14 @@ const PAGES = join(HERE, '../docs/skills')
 const OUT = join(PAGES, 'generated')
 const REPO = 'https://github.com/rtorcato/design-ai'
 
+// Extra lines for a skill's generated page, linking the docs pages it works with.
+const SEE_ALSO = {
+	image:
+		'Compare the variants of a run, pick the good ones and send changes back on the [review page](/docs/guides/review-page).',
+	'mockup-capture':
+		'Open the stills from a capture side by side on the [review page](/docs/guides/review-page), with `node skills/image/scripts/review.mjs <out-folder> --open`.',
+}
+
 /** Names of skills that get a generated page (no hand-written one). */
 export function generatedSkillNames() {
 	if (!existsSync(SKILLS)) return []
@@ -58,6 +66,7 @@ export function generate() {
 			`npx skills add rtorcato/design-ai --skill ${name}`,
 			'```',
 			'',
+			...(SEE_ALSO[name] ? [SEE_ALSO[name], ''] : []),
 			`Source: [skills/${name}/SKILL.md](${REPO}/blob/main/skills/${name}/SKILL.md)`,
 			'',
 		]
