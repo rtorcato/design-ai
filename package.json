@@ -22,9 +22,9 @@
     "test": "node --test \"skills/*/scripts/**/*.test.mjs\" \"scripts/*.test.mjs\" \"cli/*.test.mjs\""
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.7",
-    "@rtorcato/repo-ai": "^3.11.0",
-    "@rtorcato/repo-tooling": "^6.0.0"
+    "@biomejs/biome": "^2.6.12",
+    "@rtorcato/repo-ai": "^3.13.1",
+    "@rtorcato/repo-tooling": "^6.7.2"
   },
   "engines": {
     "node": ">=22"
